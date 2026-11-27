@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+# built programs go in GitHub Releases, not in the repository
+*.exe
+website/
+egg_logo.png
