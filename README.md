@@ -19,7 +19,7 @@ Downloader works out what you pasted and saves it as audio, video or photos. By 
 
 ## Supported links
 
-Spotify (playlist, album, track), YouTube (video, playlist), TikTok, Instagram, Facebook, Pinterest and Pornhub (adults only).
+Spotify (playlist, album, track), YouTube (video, playlist), TikTok, Instagram, Facebook, Pinterest and Pornhub.
 
 Spotify songs are matched on YouTube and saved with the Spotify cover. The Spotify playlist must be public.
 
