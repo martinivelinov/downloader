@@ -1,0 +1,41 @@
+name: Build and release
+
+# Pushing a tag like v1.0.0 builds Downloader.exe and Setup.exe on Windows and attaches them to a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pip pyinstaller pillow gallery-dl
+
+      - name: Build exes
+        shell: pwsh
+        run: ./build_exe.ps1
+
+      - name: Show checksums
+        shell: pwsh
+        run: Get-FileHash Setup.exe, Downloader.exe -Algorithm SHA256 | Format-Table Hash, Path -AutoSize
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" Setup.exe Downloader.exe `
+            --title "Downloader ${{ github.ref_name }}" `
+            --notes "Setup.exe is the installer (recommended). Downloader.exe is the portable version and needs yt-dlp already installed. Windows 10 and 11."
